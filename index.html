@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoria Secundaria - Blog Académico de Sistemas Operativos</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a; /* Azul académico */
+            --secondary-color: #0d9488; /* Verde azulado */
+            --text-color: #1f2937;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #3b82f6);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        .meta-info {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        article {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background-color: #eff6ff;
+            border-left: 5px solid #3b82f6;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f3f4f6;
+        }
+
+        /* --- ESTILOS DEL SIMULADOR INTERACTIVO --- */
+        .simulator-section {
+            background-color: #f3f4f6;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .btn-simulate {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-simulate:hover {
+            background-color: #0b7a6f;
+        }
+
+        .results-box {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .visual-path {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 1.2rem;
+        }
+
+        .node {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        .arrow {
+            color: #9ca3af;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background-color: #111827;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Memoria Secundaria: El Pilar del Almacenamiento Permanente</h1>
+        <div class="meta-info">
+            <strong>Materia:</strong> Sistemas Operativos | <strong>Categoría:</strong> Arquitectura de Sistemas & Gestión de E/S
+        </div>
+    </header>
+
+    <div class="container">
+        <article>
+            <h2>1. Introducción y Justificación Metodológica</h2>
+            <p>En el diseño de la arquitectura de sistemas informáticos, la Memoria Principal (RAM) actúa como el motor de ejecución rápida; sin embargo, adolece de una limitación crítica: la <strong>volatilidad</strong>. Al interrumpirse el suministro eléctrico, los procesos activos y sus datos se desvanecen por completo.</p>
+            <p>Para resolver esta limitación y garantizar la persistencia de la información, los Sistemas Operativos (SO) implementan la gestión de la <strong>Memoria Secundaria</strong> (también conocida como almacenamiento masivo o auxiliar). Desde una perspectiva metodológica, comprender este componente no solo implica analizar los dispositivos físicos, sino estudiar cómo el núcleo abstrae el hardware para transformarlo en una estructura lógica estructurada: el <em>Sistema de Archivos</em>.</p>
+
+            <h2>2. ¿Qué es la Memoria Secundaria?</h2>
+            <p>La Memoria Secundaria es un tipo de almacenamiento no volátil, de alta capacidad y de acceso más lento en comparación con la memoria principal. A diferencia de la RAM, el procesador (CPU) no puede acceder directamente a los datos en los dispositivos secundarios; la información debe ser transferida primero a la memoria RAM a través de canales de Entrada/Salida (E/S) antes de poder ser ejecutada.</p>
+            
+            <div class="highlight-box">
+                <p><strong>Nota de Arquitectura:</strong> La transferencia entre memoria secundaria y RAM se realiza mediante accesos por bloques, optimizando el ancho de banda del bus del sistema a través de controladores DMA (Direct Memory Access).</p>
+            </div>
+
+            <h3>Características Fundamentales:</h3>
+            <ul>
+                <li><strong>No volatilidad:</strong> Capacidad de retener los datos de forma permanente sin requerir un flujo constante de energía eléctrica.</li>
+                <li><strong>Gran capacidad:</strong> Diseñada para albergar Gigabytes (GB) o Terabytes (TB), superando por varios órdenes de magnitud los límites de la RAM.</li>
+                <li><strong>Direccionabilidad por bloques:</strong> El SO gestiona el almacenamiento mapeando sectores físicos en bloques lógicos (comúnmente de 4KB).</li>
+            </ul>
+
+            <h2>3. Tabla Comparativa de Tecnologías de Almacenamiento</h2>
+            <p>El sistema operativo debe interactuar con diferentes tecnologías físicas, adaptando sus algoritmos según el medio de almacenamiento:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica / Característica</th>
+                            <th>Memoria RAM</th>
+                            <th>Discos Mecánicos (HDD)</th>
+                            <th>Estado Sólido (SSD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Volatilidad</strong></td>
+                            <td>Volátil</td>
+                            <td>No Volátil</td>
+                            <td>No Volátil</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Velocidad de Acceso</strong></td>
+                            <td>Muy Rápida (~10-50 ns)</td>
+                            <td>Lenta (~5-15 ms)</td>
+                            <td>Rápida (~0.1-0.5 ms)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mecanismo Físico</strong></td>
+                            <td>Transistores y Capacitadores</td>
+                            <td>Platos Magnéticos Giratorios</td>
+                            <td>Comuertas Flash NAND</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abstracción del SO</strong></td>
+                            <td>Paginación y Segmentación</td>
+                            <td>Planificación de Cabezal (SCAN)</td>
+                            <td>Comandos TRIM y Desgaste</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>4. Planificación de Disco: Demostración Interactiva</h2>
+            <p>Cuando múltiples procesos solicitan acceso a diferentes pistas o sectores en un disco magnético, el Sistema Operativo debe decidir en qué orden procesar estas peticiones para reducir el movimiento innecesario del brazo mecánico.</p>
+            <p>Prueba este simulador del algoritmo <strong>FIFO (First-In, First-Out)</strong> para observar cómo se gestionan las peticiones en el orden estricto de llegada.</p>
+
+            <div class="simulator-section">
+                <h3>Simulador de Algoritmo de Disco: FIFO</h3>
+                
+                <div class="form-group">
+                    <label for="initialPos">Posición Inicial del Cabezal (Pista):</label>
+                    <input type="number" id="initialPos" value="50" min="0" max="199">
+                </div>
+
+                <div class="form-group">
+                    <label for="queue">Cola de solicitudes (separadas por comas, ej: 98, 183, 37, 122):</label>
+                    <input type="text" id="queue" value="98, 183, 37, 122, 14, 124, 65, 67">
+                </div>
+
+                <button class="btn-simulate" onclick="simulateFIFO()">Ejecutar Simulación</button>
+
+                <div id="results" class="results-box">
+                    <h4>Resultados del Rendimiento:</h4>
+                    <p><strong>Secuencia de Movimiento:</strong></p>
+                    <div id="visualPath" class="visual-path"></div>
+                    <p style="margin-top: 1.5rem;"><strong>Desplazamiento Total del Cabezal:</strong> <span id="totalDistance" style="color: var(--secondary-color); font-weight: bold; font-size: 1.2rem;">0</span> pistas.</p>
+                </div>
+            </div>
+
+            <h2>5. Memoria Virtual: El Puente de Conexión</h2>
+            <p>La memoria secundaria no solo resguarda archivos, también asiste activamente a la memoria RAM cuando esta se satura. A través del mecanismo de <strong>Memoria Virtual</strong>, el SO utiliza una porción del disco (archivo de paginación o partición <em>Swap</em>) para realizar el intercambio de páginas de procesos en segundo plano (mecanismo conocido como <em>Paging / Swapping</em>).</p>
+            <p>Cuando un proceso requiere una página que reside en el almacenamiento secundario, la MMU (Memory Management Unit) lanza una interrupción de hardware conocida como <strong>Fallo de Página</strong>, obligando al sistema operativo a cargar el bloque a la RAM de forma inmediata.</p>
+
+            <h2>6. Conclusión Académica</h2>
+            <p>La memoria secundaria no es un repositorio pasivo; es un subsistema crítico cuyo rendimiento impacta directamente en la eficiencia global del computador. El correcto entendimiento de su arquitectura lógica y algoritmos de asignación es vital para cualquier especialista en sistemas que busque optimizar el desarrollo de software y la administración de infraestructuras de datos complejas.</p>
+
+            <h2>Referencias Bibliográficas</h2>
+            <ol>
+                <li>Silberschatz, A., Galvin, P. B., & Gagne, G. (2018). <em>Operating System Concepts</em> (10th ed.). Wiley.</li>
+                <li>Tanenbaum, A. S., & Bos, H. (2015). <em>Modern Operating Systems</em> (4th ed.). Pearson.</li>
+            </ol>
+        </article>
+    </div>
+
+    <footer>
+        &copy; 2026 - Proyecto Universitario de Sistemas Operativos. Desarrollado con fines académicos.
+    </footer>
+
+    <script>
+        function simulateFIFO() {
+            const initialPosInput = document.getElementById('initialPos').value;
+            const queueInput = document.getElementById('queue').value;
+            
+            let currentPos = parseInt(initialPosInput);
+            if (isNaN(currentPos)) {
+                alert('Por favor, ingresa una posición inicial válida.');
+                return;
+            }
+
+            // Procesar y limpiar la cola ingresada por el usuario
+            let requests = queueInput.split(',')
+                                    .map(num => parseInt(num.trim()))
+                                    .filter(num => !isNaN(num));
+
+            if (requests.length === 0) {
+                alert('Por favor, ingresa al menos una pista válida en la cola.');
+                return;
+            }
+
+            let totalDistance = 0;
+            let pathHTML = `<span class="node">${currentPos}</span>`;
+            
+            let tempPos = currentPos;
+
+            // Lógica de cálculo FIFO
+            for (let i = 0; i < requests.length; i++) {
+                let nextPos = requests[i];
+                totalDistance += Math.abs(nextPos - tempPos);
+                pathHTML += ` <span class="arrow">&rarr;</span> <span class="node">${nextPos}</span>`;
+                tempPos = nextPos;
+            }
+
+            // Renderizar resultados en el DOM
+            document.getElementById('visualPath').innerHTML = pathHTML;
+            document.getElementById('totalDistance').textContent = totalDistance;
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
